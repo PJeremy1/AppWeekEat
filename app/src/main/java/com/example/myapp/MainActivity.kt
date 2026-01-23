@@ -14,9 +14,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MyAppTheme {
-                AppAndroid()
+                AppAndroid(navController = TODO())
 
-                Register()
+                Register(navController = TODO())
             }
         }
     }

@@ -63,7 +63,7 @@ fun AppAndroid(
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White) //TODO quité el inner padding .padding(10.dp)
+            .background(Color.White)
     ) { innerPadding ->
         Column(
             modifier = Modifier
