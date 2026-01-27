@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.myapp.R
+import com.example.myapp.app.navigation.Screen
 
 @Preview(showBackground = true)
 @Composable
@@ -212,7 +213,7 @@ fun AppAndroid(
                         Spacer(modifier = Modifier.width(15.dp))
 
                         Button(
-                            onClick = { /* Acción al hacer clic */ },
+                            onClick = {navController.navigate(Screen.Register.route)},
                             shape = RoundedCornerShape(10),
                             colors = ButtonColors(
                                 containerColor = Color.DarkGray,

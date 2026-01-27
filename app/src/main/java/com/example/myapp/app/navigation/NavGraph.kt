@@ -10,12 +10,7 @@ import com.example.myapp.app.ui.screens.Register
 
 @Composable
 fun NavGraph(startDestination: String = Screen.AppAndroid.route) {
-    // Cargamos el navController
-    val navController = rememberNavController(
-
-    )
-
-    // Creamos un NavHost que arranque con la pantalla de inicio
+    val navController = rememberNavController()
     NavHost(navController = navController, startDestination = startDestination) {
         // Definimos que para la ruta Screen.Home.route se cargue el composable HomeScreen(navController)
         composable (Screen.AppAndroid.route) {

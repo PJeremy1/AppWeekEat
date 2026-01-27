@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.myapp.R
+import com.example.myapp.app.navigation.Screen
 
 
 // TODO configurar tamaños para que sean más pequeños
@@ -295,7 +296,7 @@ fun Register(
                         Spacer(modifier = Modifier.width(25.dp))
 
                         Button(
-                            onClick = {},
+                            onClick = {navController.navigate(Screen.AppAndroid.route)},
                             shape = RoundedCornerShape(10),
                             colors = ButtonColors(
                                 containerColor = Color.DarkGray,
