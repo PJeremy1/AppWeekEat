@@ -30,6 +30,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,22 +46,25 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.myapp.R
 import com.example.myapp.app.navigation.Screen
+import com.example.myapp.app.viewmodel.LoginScreenViewModel
 
 @Preview(showBackground = true)
 @Composable
-fun AppAndroidPreview() {
-    AppAndroid(rememberNavController())
+fun Login() {
+    Login(rememberNavController())
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppAndroid(
-    navController: NavController
+fun Login(
+    navController: NavController, loginScreenViewModel: LoginScreenViewModel = viewModel()
 ) {
+    val textNombre by loginScreenViewModel.textNombre.collectAsState()
+    val textContra by loginScreenViewModel.textContra.collectAsState()
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
@@ -136,11 +140,11 @@ fun AppAndroid(
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(25.dp))
-                    var textNombre by remember { mutableStateOf("") }
+
                     OutlinedTextField(
                         shape = RoundedCornerShape(15.dp),
                         value = textNombre,
-                        onValueChange = { newText -> textNombre = newText },
+                        onValueChange = { loginScreenViewModel.setNombre(it) },
                         placeholder = { Text("Nombre de usuario") },
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedContainerColor = Color(0xFFE6E6E6),
@@ -163,13 +167,13 @@ fun AppAndroid(
                             .background(Color.Gray)
                     )
                     Spacer(modifier = Modifier.height(20.dp))
-                    var textContra by remember { mutableStateOf("") }
-                    var passwordVisible by remember { mutableStateOf(false) }
+
                     Row() {
+                        var passwordVisible by remember { mutableStateOf(false) }
                         OutlinedTextField(
                             shape = RoundedCornerShape(15.dp),
                             value = textContra,
-                            onValueChange = {newText -> textContra = newText},
+                            onValueChange = { loginScreenViewModel.setContrasenia(it) },
                             placeholder = {Text("Contraseña")},
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedContainerColor = Color(0xFFE6E6E6),
@@ -197,7 +201,7 @@ fun AppAndroid(
 
                     Row() {
                         Button(
-                            onClick = {},
+                            onClick = { navController.navigate(Screen.Main.route) },
                             shape = RoundedCornerShape(10),
                             colors = ButtonColors(
                                 containerColor = Color.DarkGray,
@@ -231,7 +235,7 @@ fun AppAndroid(
 
                     Row() {
                         Button(
-                            onClick = { textContra = ""; textNombre = "" },
+                            onClick = { loginScreenViewModel.clear() },
                             shape = RoundedCornerShape(10),
                             colors = ButtonColors(
                                 containerColor = Color.DarkGray,

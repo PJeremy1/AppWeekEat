@@ -33,6 +33,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,13 +49,13 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.myapp.R
 import com.example.myapp.app.navigation.Screen
+import com.example.myapp.app.viewmodel.RegisterScreenViewModel
 
-
-// TODO configurar tamaños para que sean más pequeños
 
 @Preview(showBackground = true)
 @Composable
@@ -62,11 +63,15 @@ fun RegisterPreview() {
     Register(rememberNavController())
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Register(
-    navController: NavController
+    navController: NavController, registerScreenViewModel: RegisterScreenViewModel = viewModel()
 ) {
+    val textNombre by registerScreenViewModel.textNombre.collectAsState()
+    val textCorreo by registerScreenViewModel.textCorreo.collectAsState()
+    val textCorreoR by registerScreenViewModel.textCorreoR.collectAsState()
+    val textContra by registerScreenViewModel.textContra.collectAsState()
+    val textContraR by registerScreenViewModel.textContraR.collectAsState()
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
@@ -129,14 +134,14 @@ fun Register(
                         color = Color.DarkGray,
                         fontWeight = FontWeight.Bold
                     )
-                    var textNombre by remember { mutableStateOf("") }
+
                     OutlinedTextField(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(20.dp, 10.dp),
                         shape = RoundedCornerShape(15.dp),
                         value = textNombre,
-                        onValueChange = { newText -> textNombre = newText },
+                        onValueChange = { registerScreenViewModel.setNombre(it) },
                         placeholder = { Text("Ingresa tu nombre") },
                         leadingIcon = {
                             Icon(
@@ -156,14 +161,14 @@ fun Register(
                             .size(width = 275.dp, height = 8.dp)
                             .background(Color.Gray)
                     )
-                    var textCorreo by remember { mutableStateOf("") }
+
                     OutlinedTextField(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(20.dp, 10.dp),
                         shape = RoundedCornerShape(15.dp),
                         value = textCorreo,
-                        onValueChange = { newText -> textCorreo = newText },
+                        onValueChange = { registerScreenViewModel.setCorreo(it) },
                         placeholder = { Text("Escriba una dirección de correo") },
                         leadingIcon = {
                             Icon(
@@ -183,14 +188,14 @@ fun Register(
                             .size(width = 275.dp, height = 8.dp)
                             .background(Color.Gray)
                     )
-                    var textCorreoR by remember { mutableStateOf("") }
+
                     OutlinedTextField(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(20.dp, 10.dp),
                         shape = RoundedCornerShape(15.dp),
                         value = textCorreoR,
-                        onValueChange = { newText -> textCorreoR = newText },
+                        onValueChange = { registerScreenViewModel.setCorreoR(it) },
                         placeholder = { Text("Repita el correo") },
                         leadingIcon = {
                             Icon(
@@ -210,7 +215,7 @@ fun Register(
                             .size(width = 275.dp, height = 8.dp)
                             .background(Color.Gray)
                     )
-                    var textContra by remember { mutableStateOf("") }
+
                     var passwordVisible by remember { mutableStateOf(false) }
                     OutlinedTextField(
                         modifier = Modifier
@@ -218,7 +223,7 @@ fun Register(
                             .padding(20.dp, 10.dp),
                         shape = RoundedCornerShape(15.dp),
                         value = textContra,
-                        onValueChange = { newText -> textContra = newText },
+                        onValueChange = { registerScreenViewModel.setContrasenia(it) },
                         placeholder = { Text("Escriba una contraseña") },
                         leadingIcon = {
                             Icon(
@@ -246,7 +251,7 @@ fun Register(
                             .size(width = 275.dp, height = 8.dp)
                             .background(Color.Gray)
                     )
-                    var textContraR by remember { mutableStateOf("") }
+
                     var passwordVisibleR by remember { mutableStateOf(false) }
                     OutlinedTextField(
                         modifier = Modifier
@@ -254,7 +259,7 @@ fun Register(
                             .padding(20.dp, 10.dp),
                         shape = RoundedCornerShape(15.dp),
                         value = textContraR,
-                        onValueChange = { newText -> textContraR = newText },
+                        onValueChange = { registerScreenViewModel.setContraseniaR(it) },
                         placeholder = { Text("Repita la contraseña") },
                         leadingIcon = {
                             Icon(
@@ -280,7 +285,7 @@ fun Register(
 
                     Row() {
                         Button(
-                            onClick = {},
+                            onClick = { navController.navigate(Screen.Main.route)},
                             shape = RoundedCornerShape(10),
                             colors = ButtonColors(
                                 containerColor = Color.DarkGray,
@@ -296,7 +301,7 @@ fun Register(
                         Spacer(modifier = Modifier.width(25.dp))
 
                         Button(
-                            onClick = {navController.navigate(Screen.AppAndroid.route)},
+                            onClick = {navController.navigate(Screen.Login.route)},
                             shape = RoundedCornerShape(10),
                             colors = ButtonColors(
                                 containerColor = Color.DarkGray,
@@ -314,8 +319,7 @@ fun Register(
 
                     Row() {
                         Button(
-                            onClick = {textNombre = ""; textCorreo = ""; textCorreoR = "";
-                                textContra = ""; textContraR = ""},
+                            onClick = { registerScreenViewModel.clear() },
                             shape = RoundedCornerShape(10),
                             colors = ButtonColors(
                                 containerColor = Color.DarkGray,

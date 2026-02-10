@@ -1,6 +1,10 @@
 package com.example.myapp.app.navigation
 
 sealed class Screen (val route: String) {
-    data object AppAndroid: Screen("home")
+    data object Login: Screen("login")
     data object Register: Screen("register")
+
+    data object AddItem: Screen("addItem")
+
+    data object Main: Screen("main")
 }
