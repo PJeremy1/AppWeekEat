@@ -1,4 +1,4 @@
-package com.example.myapp.app.ui.screens
+package com.example.myapp.presentation.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -22,7 +22,6 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -50,12 +49,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.myapp.R
-import com.example.myapp.app.navigation.Screen
-import com.example.myapp.app.viewmodel.LoginScreenViewModel
+import com.example.myapp.presentation.navigation.Screen
+import com.example.myapp.presentation.viewmodel.LoginScreenViewModel
 
 @Preview(showBackground = true)
 @Composable
-fun Login() {
+fun LoginPreview() {
     Login(rememberNavController())
 }
 

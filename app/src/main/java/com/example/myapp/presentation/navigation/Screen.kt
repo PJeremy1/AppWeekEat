@@ -1,4 +1,4 @@
-package com.example.myapp.app.navigation
+package com.example.myapp.presentation.navigation
 
 sealed class Screen (val route: String) {
     data object Login: Screen("login")

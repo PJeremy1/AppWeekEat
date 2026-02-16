@@ -1,4 +1,4 @@
-package com.example.myapp.app.ui.screens
+package com.example.myapp.presentation.ui.screens
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer

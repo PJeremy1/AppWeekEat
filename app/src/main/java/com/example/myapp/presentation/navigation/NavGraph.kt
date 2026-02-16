@@ -1,14 +1,14 @@
-package com.example.myapp.app.navigation
+package com.example.myapp.presentation.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.myapp.app.ui.screens.AddItem
-import com.example.myapp.app.ui.screens.Login
-import com.example.myapp.app.ui.screens.Main
-import com.example.myapp.app.ui.screens.Register
+import com.example.myapp.presentation.ui.screens.AddItem
+import com.example.myapp.presentation.ui.screens.Login
+import com.example.myapp.presentation.ui.screens.Main
+import com.example.myapp.presentation.ui.screens.Register
 
 @Composable
 fun NavGraph(startDestination: String = Screen.Login.route) {
