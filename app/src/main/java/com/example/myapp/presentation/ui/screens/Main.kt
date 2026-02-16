@@ -126,6 +126,19 @@ fun Main(
                     }
                 }
             }
+            Button(
+                onClick = { navController.navigate(Screen.PantallaDesplegable.route) },
+                shape = RoundedCornerShape(10),
+                colors = ButtonColors(
+                    containerColor = Color.DarkGray,
+                    contentColor = Color.White,
+                    disabledContentColor = Color.Gray,
+                    disabledContainerColor = Color.Black
+                ),
+                modifier = Modifier.width(125.dp)
+            ) {
+                Text("Aceptar")
+            }
         }
     }
 }
