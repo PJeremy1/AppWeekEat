@@ -68,7 +68,10 @@ fun Main(
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(Color.White),
+        bottomBar = {
+            ActionMenu(rememberNavController())
+        }
     ) { innerPadding ->
         Column(
             modifier = Modifier

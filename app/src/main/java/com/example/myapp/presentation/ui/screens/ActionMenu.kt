@@ -75,8 +75,44 @@ fun ActionMenu(
     var expanded by remember {mutableStateOf(false)}
     BottomAppBar(
         actions = {
-            IconButton(onClick = { expanded = true }) {
-                Icon(Icons.Default.Menu, contentDescription = "Menú")
+            Row (
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Image(
+                    modifier = Modifier.size(75.dp),
+                    painter = painterResource(id = R.drawable.group11),
+                    contentDescription = "Imagen de ejemplo",
+                    contentScale = ContentScale.FillWidth
+                )
+                Image(
+                    modifier = Modifier.size(75.dp),
+                    painter = painterResource(id = R.drawable.group8),
+                    contentDescription = "Imagen de ejemplo",
+                    contentScale = ContentScale.FillWidth
+
+                )
+                Image(
+                    modifier = Modifier.size(75.dp),
+                    painter = painterResource(id = R.drawable.group9),
+                    contentDescription = "Imagen de ejemplo",
+                    contentScale = ContentScale.FillWidth
+
+                )
+                Image(
+                    modifier = Modifier.size(75.dp),
+                    painter = painterResource(id = R.drawable.group7),
+                    contentDescription = "Imagen de ejemplo",
+                    contentScale = ContentScale.FillWidth
+
+                )
+                Image(
+                    modifier = Modifier.size(75.dp),
+                    painter = painterResource(id = R.drawable.group10),
+                    contentDescription = "Imagen de ejemplo",
+                    contentScale = ContentScale.FillWidth
+
+                )
             }
         }
     )
