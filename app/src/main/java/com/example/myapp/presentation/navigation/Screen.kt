@@ -8,5 +8,11 @@ sealed class Screen (val route: String) {
 
     data object Main: Screen("main")
 
-    data object PantallaDesplegable: Screen("pantallaDesplegable")
+    data object Cupones: Screen("cupones")
+
+    data object Menu: Screen("menu")
+
+    data object MasMenu: Screen("mas")
+
+    data object Pedir: Screen("pedir")
 }
