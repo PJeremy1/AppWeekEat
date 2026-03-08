@@ -41,7 +41,7 @@ fun CuponesPreview() {
 }
 @Composable
 fun Cupones(
-    navController: NavController, mainScreenViewModel: MainScreenViewModel = viewModel()
+    navController: NavController
 )  {
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
     Scaffold(

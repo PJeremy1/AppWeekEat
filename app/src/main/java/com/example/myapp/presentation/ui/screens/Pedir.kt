@@ -2,6 +2,7 @@ package com.example.myapp.presentation.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,8 +13,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -21,6 +24,7 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -51,6 +55,7 @@ import com.example.myapp.domain.model.Address
 import com.example.myapp.presentation.navigation.Screen
 import com.example.myapp.presentation.ui.components.ActionBar
 import com.example.myapp.presentation.viewmodel.PedirViewModel
+import org.koin.androidx.compose.koinViewModel
 
 
 @Preview(showBackground = true)
@@ -61,7 +66,7 @@ fun PedirPreview() {
 @Composable
 fun Pedir(
     navController: NavController,
-    pedirViewModel: PedirViewModel = viewModel(factory = PedirViewModel.factory())
+    pedirViewModel: PedirViewModel = koinViewModel()
 ) {
     val addresses by pedirViewModel.address.collectAsState()
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
@@ -76,7 +81,8 @@ fun Pedir(
             Button(
                 onClick = {
                     navController.navigate(Screen.AddAddress.route)
-                }
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4E9D72))
             ) {
                 Text("Añadir dirección")
             }
@@ -119,7 +125,17 @@ fun Pedir(
 
                 )
             }
-
+            Row (
+                modifier = Modifier.padding(15.dp, 0.dp)
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.grupo24),
+                    contentDescription = "Imagen de ejemplo",
+                    modifier = Modifier.fillMaxWidth()
+                        .weight(1f),
+                    contentScale = ContentScale.FillWidth
+                )
+            }
 
             LazyColumn(
                 modifier = Modifier
@@ -137,89 +153,106 @@ fun Pedir(
 @Composable
 fun AddressCard(address: Address, navController: NavController, pedirViewModel: PedirViewModel) {
     var expanded by remember { mutableStateOf(false) }
-
     var showDeleteDialog by remember { mutableStateOf(false) }
 
-    // Mostrar AlertDialog
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            title = { Text(text = "Eliminar dirección ${address.id}") },
+            title = { Text(text = "Eliminar dirección ${address.name}") },
             text = { Text("Estás seguro de que deseas eliminar esta dirección: ${address.street}") },
             confirmButton = {
-                Button(onClick = {
-                    pedirViewModel.deleteAddress(address.id)
-                    showDeleteDialog = false }) {
+                Button(
+                    onClick = {
+                        pedirViewModel.deleteAddress(address.id)
+                        showDeleteDialog = false
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4E9D72))
+                ) {
                     Text("Aceptar")
                 }
             },
             dismissButton = {
-                Button(onClick = { showDeleteDialog = false }) {
+                Button(
+                    onClick = { showDeleteDialog = false },
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.DarkGray)
+                ) {
                     Text("Cancelar")
                 }
             }
         )
     }
-    Card(
+
+    Column(
         modifier = Modifier
-            .fillMaxWidth(),
-        onClick = {
-            expanded = !expanded
-        }
+            .fillMaxWidth()
+            .padding(horizontal = 15.dp)
+            .background(Color(0xFFF4F4F4), shape = RoundedCornerShape(10.dp))
+            .shadow(elevation = 2.dp, shape = RoundedCornerShape(10.dp))
+            .padding(12.dp)
+            .clickable { expanded = !expanded }  // ← aquí
     ) {
-        Column {
-            if (!expanded) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                    contentDescription = if (expanded) "Contraer" else "Expandir",
+                    tint = Color(0xFF4E9D72),
+                    modifier = Modifier.size(24.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = address.name,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.DarkGray
+                )
+            }
+
+            Row {
+                IconButton(onClick = { showDeleteDialog = true }) {
                     Icon(
-                        imageVector = Icons.Default.ExpandMore,
-                        contentDescription = "Expandir"
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = "Eliminar",
+                        tint = Color.Red
                     )
-                    Text(address.name)
                 }
-            } else {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                IconButton(onClick = {
+                    navController.navigate(Screen.UpdateAddress.createRoute(address.id))
+                }) {
                     Icon(
-                        imageVector = Icons.Default.ExpandLess,
-                        contentDescription = "Contraer"
+                        imageVector = Icons.Default.Edit,
+                        contentDescription = "Editar",
+                        tint = Color(0xFF4E9D72)
                     )
-                    Text(address.name)
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Text(address.street)
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Text(address.number.toString())
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Row {
-                    IconButton(onClick = {
-                        showDeleteDialog = true
-                    }) {
-
-                        Icon(
-                            imageVector = Icons.Default.Delete,
-                            contentDescription = "Icono de eliminar"
-                        )
-                    }
-
-                    IconButton(onClick = {
-                        navController.navigate(Screen.UpdateAddress.createRoute(address.id))
-                    }) {
-                        Icon(
-                            imageVector = Icons.Default.Edit,
-                            contentDescription = "Icono de editar"
-                        )
-                    }
                 }
             }
+        }
+
+        if (expanded) {
+            Spacer(modifier = Modifier.height(10.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(Color(0xFFDDDDDD))
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+                text = address.street,
+                fontSize = 14.sp,
+                color = Color.DarkGray
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = "Nº ${address.number}",
+                fontSize = 14.sp,
+                color = Color.DarkGray
+            )
         }
     }
 }

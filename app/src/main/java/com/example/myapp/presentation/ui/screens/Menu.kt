@@ -26,13 +26,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.myapp.R
 import com.example.myapp.presentation.ui.components.ActionBar
-import com.example.myapp.presentation.viewmodel.MainScreenViewModel
 
 
 @Preview(showBackground = true)
@@ -42,7 +40,7 @@ fun MenuPreview() {
 }
 @Composable
 fun Menu(
-    navController: NavController, mainScreenViewModel: MainScreenViewModel = viewModel()
+    navController: NavController
 ) {
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
     Scaffold(

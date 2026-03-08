@@ -37,7 +37,7 @@ fun MainPreview() {
 }
 @Composable
 fun Main(
-    navController: NavController, mainScreenViewModel: MainScreenViewModel = viewModel()
+    navController: NavController
 )  {
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
     Scaffold(

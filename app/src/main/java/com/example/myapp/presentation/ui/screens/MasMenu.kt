@@ -59,6 +59,7 @@ import com.example.myapp.presentation.navigation.Screen
 import com.example.myapp.presentation.ui.components.ActionBar
 import com.example.myapp.presentation.viewmodel.MainScreenViewModel
 import com.example.myapp.presentation.viewmodel.MasMenuViewModel
+import org.koin.androidx.compose.koinViewModel
 
 
 @Preview(showBackground = true)
@@ -68,7 +69,7 @@ fun MasMenuPreview() {
 }
 @Composable
 fun MasMenu(
-    navController: NavController, masMenuViewModel: MasMenuViewModel = viewModel()
+    navController: NavController, masMenuViewModel: MasMenuViewModel = koinViewModel()
 ) {
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
     val textBuscar by masMenuViewModel.textBuscar.collectAsState()

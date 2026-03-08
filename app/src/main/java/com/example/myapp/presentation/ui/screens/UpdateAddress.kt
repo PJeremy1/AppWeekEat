@@ -21,21 +21,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.myapp.presentation.navigation.Screen
 import com.example.myapp.presentation.viewmodel.AddAddressViewModel
 import com.example.myapp.presentation.viewmodel.UpdateAddressViewModel
-
+import org.koin.androidx.compose.koinViewModel
 
 
 @Composable
 fun UpdateAddress(
-    updateAddressViewModel: UpdateAddressViewModel = viewModel(factory = AddAddressViewModel.factory()),
+    addAddressViewModel: AddAddressViewModel = koinViewModel(),
     navController: NavController
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
-    val address by updateAddressViewModel.address.collectAsState()
+    val address by addAddressViewModel.address.collectAsState()
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
@@ -47,7 +46,7 @@ fun UpdateAddress(
             TextField(
                 modifier = Modifier.fillMaxWidth(),
                 value = address.name,
-                onValueChange = { updateAddressViewModel.setName(it) },
+                onValueChange = { addAddressViewModel.setName(it) },
                 label = { Text("Título") }
             )
 
@@ -56,7 +55,7 @@ fun UpdateAddress(
             TextField(
                 modifier = Modifier.fillMaxWidth(),
                 value = address.street,
-                onValueChange = { updateAddressViewModel.setStreet(it) },
+                onValueChange = { addAddressViewModel.setStreet(it) },
                 label = { Text("Nombre de la calle") }
             )
 
@@ -67,7 +66,7 @@ fun UpdateAddress(
                 value = address.number.toString(),
                 onValueChange = {
                     it.toLongOrNull()?.let { number ->
-                        updateAddressViewModel.setNumber(number)
+                        addAddressViewModel.setNumber(number)
                     }
                 },
                 label = { Text("Número") }
@@ -78,7 +77,7 @@ fun UpdateAddress(
             TextField(
                 modifier = Modifier.fillMaxWidth(),
                 value = address.city,
-                onValueChange = { updateAddressViewModel.setCity(it) },
+                onValueChange = { addAddressViewModel.setCity(it) },
                 label = { Text("Ciudad") }
             )
 
@@ -97,7 +96,7 @@ fun UpdateAddress(
 
                 Button(
                     onClick = {
-                        updateAddressViewModel.update(navController, snackbarHostState)
+                        addAddressViewModel.save(navController, snackbarHostState)
                         navController.navigate(Screen.Pedir.route)
                     }
                 ) {

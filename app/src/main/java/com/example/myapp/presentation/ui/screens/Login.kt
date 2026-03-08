@@ -51,6 +51,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.myapp.R
 import com.example.myapp.presentation.navigation.Screen
 import com.example.myapp.presentation.viewmodel.LoginScreenViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @Preview(showBackground = true)
 @Composable
@@ -60,7 +61,7 @@ fun LoginPreview() {
 
 @Composable
 fun Login(
-    navController: NavController, loginScreenViewModel: LoginScreenViewModel = viewModel()
+    navController: NavController, loginScreenViewModel: LoginScreenViewModel = koinViewModel()
 ) {
     val textNombre by loginScreenViewModel.textNombre.collectAsState()
     val textContra by loginScreenViewModel.textContra.collectAsState()
@@ -248,12 +249,6 @@ fun Login(
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(40.dp))
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.White)
-            )
         }
     }
 }

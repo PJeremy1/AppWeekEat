@@ -18,12 +18,6 @@ import androidx.navigation.NavController
 import com.example.myapp.R
 import com.example.myapp.presentation.navigation.Screen
 
-
-@Preview(showBackground = true)
-@Composable
-fun ActionBarPreview() {
-
-}
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
 fun ActionBar(

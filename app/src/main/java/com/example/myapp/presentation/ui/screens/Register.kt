@@ -54,6 +54,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.myapp.R
 import com.example.myapp.presentation.navigation.Screen
 import com.example.myapp.presentation.viewmodel.RegisterScreenViewModel
+import org.koin.androidx.compose.koinViewModel
 
 
 @Preview(showBackground = true)
@@ -64,7 +65,7 @@ fun RegisterPreview() {
 
 @Composable
 fun Register(
-    navController: NavController, registerScreenViewModel: RegisterScreenViewModel = viewModel()
+    navController: NavController, registerScreenViewModel: RegisterScreenViewModel = koinViewModel()
 ) {
     val textNombre by registerScreenViewModel.textNombre.collectAsState()
     val textCorreo by registerScreenViewModel.textCorreo.collectAsState()

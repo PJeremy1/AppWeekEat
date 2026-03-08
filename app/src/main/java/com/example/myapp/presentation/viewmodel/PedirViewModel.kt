@@ -18,21 +18,6 @@ class PedirViewModel (
     val listAddressUseCase: ListAddressUseCase,
     val deleteAddressUseCase: DeleteAddressUseCase
 ) : ViewModel() {
-    companion object {
-        fun factory(): ViewModelProvider.Factory {
-            return object : ViewModelProvider.Factory {
-                override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                    val firestore = FirebaseFirestore.getInstance()
-                    val repository = AddressRepository(firestore)
-                    @Suppress("UNCHECKED_CAST")
-                    return PedirViewModel(
-                        ListAddressUseCase(repository),
-                        DeleteAddressUseCase(repository)
-                    ) as T
-                }
-            }
-        }
-    }
     private val _addresses = listAddressUseCase()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val address: StateFlow<List<Address>> = _addresses
