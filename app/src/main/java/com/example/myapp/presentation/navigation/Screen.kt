@@ -3,9 +3,6 @@ package com.example.myapp.presentation.navigation
 sealed class Screen (val route: String) {
     data object Login: Screen("login")
     data object Register: Screen("register")
-
-    data object AddItem: Screen("addItem")
-
     data object Main: Screen("main")
 
     data object Cupones: Screen("cupones")
@@ -15,4 +12,9 @@ sealed class Screen (val route: String) {
     data object MasMenu: Screen("mas")
 
     data object Pedir: Screen("pedir")
+
+    data object UpdateAddress: Screen("addresses/{id}") {
+        fun createRoute(id: String) = "addresses/$id"
+    }
+    data object AddAddress: Screen("addAddresses")
 }

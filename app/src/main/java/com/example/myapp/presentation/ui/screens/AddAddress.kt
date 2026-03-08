@@ -22,23 +22,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
-import com.example.librarynavigation.presentation.ui.components.LibraryActionsMenu
-import com.example.myapp.presentation.viewmodel.AddBookScreenViewModel
+import com.example.myapp.presentation.navigation.Screen
+import com.example.myapp.presentation.viewmodel.AddAddressViewModel
+
 
 @Composable
 fun AddAddress(
-    navController: NavController,
-    addAddressViewModel: AddBookScreenViewModel = ViewModel()
+    id: String,
+    addAddressViewModel: AddAddressViewModel = viewModel(factory = AddAddressViewModel.factory()),
+    navController: NavController
 ) {
-    // Paso 1 del SNACKBAR
     val snackbarHostState = remember { SnackbarHostState() }
-    val book by addBookScreenViewModel.book.collectAsState()
+    val address by addAddressViewModel.address.collectAsState()
     Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = { LibraryActionsMenu("Añadir libro", navController) }
+        snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -47,36 +47,41 @@ fun AddAddress(
         ) {
             TextField(
                 modifier = Modifier.fillMaxWidth(),
-                value = book.isbn.toString(),
-                onValueChange = {
-                    it.toLongOrNull()?.let { isbn ->
-                        addBookScreenViewModel.setIsbn(isbn)
-                    }
-                },
-                label = { Text("ISBN") }
-            )
-
-            Spacer(Modifier.height(8.dp))
-
-            TextField(
-                modifier = Modifier.fillMaxWidth(),
-
-                value = book.title,
-                onValueChange = { addBookScreenViewModel.setTitle(it) },
+                value = address.name,
+                onValueChange = { addAddressViewModel.setName(it) },
                 label = { Text("Título") }
             )
 
             Spacer(Modifier.height(8.dp))
 
+            TextField(
+                modifier = Modifier.fillMaxWidth(),
+                value = address.street,
+                onValueChange = { addAddressViewModel.setStreet(it) },
+                label = { Text("Nombre de la calle") }
+            )
+
+            Spacer(Modifier.height(8.dp))
 
             TextField(
                 modifier = Modifier.fillMaxWidth(),
-
-                value = book.author,
-                onValueChange = { addBookScreenViewModel.setAuthor(it) },
-                label = { Text("Autor") }
+                value = address.number.toString(),
+                onValueChange = {
+                    it.toLongOrNull()?.let { number ->
+                        addAddressViewModel.setNumber(number)
+                    }
+                },
+                label = { Text("Número") }
             )
+
             Spacer(Modifier.height(8.dp))
+
+            TextField(
+                modifier = Modifier.fillMaxWidth(),
+                value = address.city,
+                onValueChange = { addAddressViewModel.setCity(it) },
+                label = { Text("Ciudad") }
+            )
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -93,7 +98,8 @@ fun AddAddress(
 
                 Button(
                     onClick = {
-                        addBookScreenViewModel.save(navController, snackbarHostState)
+                        addAddressViewModel.save(navController, snackbarHostState)
+                        navController.navigate(Screen.Pedir.route)
                     }
                 ) {
                     Text("Aceptar")
@@ -101,11 +107,4 @@ fun AddAddress(
             }
         }
     }
-}
-
-
-@Preview(showBackground = true)
-@Composable
-fun AddBookScreenPreview() {
-    AddBookScreen(rememberNavController())
 }

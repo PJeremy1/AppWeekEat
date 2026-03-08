@@ -1,9 +1,13 @@
 package com.example.myapp.domain.model
 
-data class Address(
+import com.google.firebase.firestore.DocumentId
+
+data class Address (
     @DocumentId val id: String = "",
-    val direccion: String,
-    val usuario: String,
+    val name: String,
+    val street: String,
+    val number: Long,
+    val city: String
 ) {
-    constructor() : this(direccion = "", usuario = "")
+    constructor(): this(name = "", street = "", number = 0, city = "")
 }

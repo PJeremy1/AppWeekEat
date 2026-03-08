@@ -2,10 +2,12 @@ package com.example.myapp.presentation.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.myapp.presentation.ui.screens.AddItem
+import androidx.navigation.navArgument
+import com.example.myapp.presentation.ui.screens.AddAddress
 import com.example.myapp.presentation.ui.screens.Cupones
 import com.example.myapp.presentation.ui.screens.Login
 import com.example.myapp.presentation.ui.screens.Main
@@ -13,6 +15,7 @@ import com.example.myapp.presentation.ui.screens.MasMenu
 import com.example.myapp.presentation.ui.screens.Menu
 import com.example.myapp.presentation.ui.screens.Pedir
 import com.example.myapp.presentation.ui.screens.Register
+import com.example.myapp.presentation.ui.screens.UpdateAddress
 
 @Composable
 fun NavGraph(startDestination: String = Screen.Login.route) {
@@ -23,9 +26,6 @@ fun NavGraph(startDestination: String = Screen.Login.route) {
         }
         composable (Screen.Register.route) {
             Register(navController)
-        }
-        composable (Screen.AddItem.route) {
-            AddItem(navController)
         }
         composable (Screen.Main.route) {
             Main(navController)
@@ -41,6 +41,17 @@ fun NavGraph(startDestination: String = Screen.Login.route) {
         }
         composable (Screen.Pedir.route) {
             Pedir(navController)
+        }
+        composable(Screen.AddAddress.route) {
+            AddAddress("", navController = navController)
+        }
+        composable(
+            route = Screen.UpdateAddress.route,
+            arguments = listOf(navArgument("id") { type = NavType.StringType })
+        ) { backStackEntry ->
+            backStackEntry.arguments?.getString("id")?.let { id ->
+                UpdateAddress(navController = navController)
+            }
         }
     }
 }
