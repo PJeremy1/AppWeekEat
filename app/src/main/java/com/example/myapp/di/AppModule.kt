@@ -7,6 +7,7 @@ import com.example.myapp.domain.usecase.GetAddressUseCase
 import com.example.myapp.domain.usecase.ListAddressUseCase
 import com.example.myapp.domain.usecase.UpdateAddressUseCase
 import com.example.myapp.presentation.viewmodel.AddAddressViewModel
+import com.example.myapp.presentation.viewmodel.CarritoViewModel
 import com.example.myapp.presentation.viewmodel.LoginScreenViewModel
 import com.example.myapp.presentation.viewmodel.MasMenuViewModel
 import com.example.myapp.presentation.viewmodel.PedirViewModel
@@ -19,6 +20,7 @@ import org.koin.dsl.module
 val appModule = module {
     single { FirebaseFirestore.getInstance() }
     single { AddressRepository(get()) }
+    single { CarritoViewModel() }
     factory { AddAddressUseCase(get()) }
     factory { DeleteAddressUseCase(get()) }
     factory { GetAddressUseCase(get()) }

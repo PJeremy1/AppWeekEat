@@ -2,6 +2,7 @@ package com.example.myapp.presentation.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,9 +14,19 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -30,7 +41,10 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.myapp.R
+import com.example.myapp.presentation.navigation.Screen
 import com.example.myapp.presentation.ui.components.ActionBar
+import com.example.myapp.presentation.viewmodel.CarritoViewModel
+import org.koin.androidx.compose.koinViewModel
 
 
 @Preview(showBackground = true)
@@ -40,8 +54,10 @@ fun MenuPreview() {
 }
 @Composable
 fun Menu(
-    navController: NavController
+    navController: NavController,
+    carritoViewModel: CarritoViewModel = koinViewModel()
 ) {
+    val carritoItem by carritoViewModel.items.collectAsState()
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
     Scaffold(
         modifier = Modifier
@@ -49,6 +65,22 @@ fun Menu(
             .background(Color.White),
         bottomBar = {
             ActionBar(navController = navController, currentRoute)
+        },
+        floatingActionButton = {
+            BadgedBox(
+                badge = {
+                    if (carritoItem.isNotEmpty()) {
+                        Badge { Text(carritoItem.sumOf { it.quantity }.toString()) }
+                    }
+                }
+            ) {
+                FloatingActionButton(
+                    onClick = { navController.navigate(Screen.Carrito.route) },
+                    containerColor = Color(0xFF4E9D72)
+                ) {
+                    Icon(Icons.Default.ShoppingCart, contentDescription = "Carrito", tint = Color.White)
+                }
+            }
         }
     ) { innerPadding ->
         Column(
@@ -57,7 +89,8 @@ fun Menu(
                 .padding(innerPadding)
                 .background(
                     Color(0xFFFFE2A8)
-                ),
+                )
+                .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Box(
@@ -121,16 +154,18 @@ fun Menu(
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.grupo33),
-                    contentDescription = "Imagen de ejemplo",
+                    contentDescription = "Con Barbacoa",
                     modifier = Modifier.fillMaxWidth()
-                        .weight(1f),
+                        .weight(1f)
+                        .clickable { navController.navigate(Screen.DetalleMenu.createRoute("grupo33")) },
                     contentScale = ContentScale.FillWidth
                 )
                 Image(
                     painter = painterResource(id = R.drawable.grupo34),
-                    contentDescription = "Imagen de ejemplo",
+                    contentDescription = "Con Guacamole",
                     modifier = Modifier.fillMaxWidth()
-                        .weight(1f),
+                        .weight(1f)
+                        .clickable { navController.navigate(Screen.DetalleMenu.createRoute("grupo34")) },
                     contentScale = ContentScale.FillWidth
                 )
             }
@@ -141,16 +176,18 @@ fun Menu(
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.grupo35),
-                    contentDescription = "Imagen de ejemplo",
+                    contentDescription = "De Pollo",
                     modifier = Modifier.fillMaxWidth()
-                        .weight(1f),
+                        .weight(1f)
+                        .clickable { navController.navigate(Screen.DetalleMenu.createRoute("grupo35")) },
                     contentScale = ContentScale.FillWidth
                 )
                 Image(
                     painter = painterResource(id = R.drawable.grupo36),
-                    contentDescription = "Imagen de ejemplo",
+                    contentDescription = "Smash",
                     modifier = Modifier.fillMaxWidth()
-                        .weight(1f),
+                        .weight(1f)
+                        .clickable { navController.navigate(Screen.DetalleMenu.createRoute("grupo36")) },
                     contentScale = ContentScale.FillWidth
                 )
             }
@@ -161,16 +198,18 @@ fun Menu(
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.grupo37),
-                    contentDescription = "Imagen de ejemplo",
+                    contentDescription = "Pizzas",
                     modifier = Modifier.fillMaxWidth()
-                        .weight(1f),
+                        .weight(1f)
+                        .clickable { navController.navigate(Screen.DetalleMenu.createRoute("grupo37")) },
                     contentScale = ContentScale.FillWidth
                 )
                 Image(
                     painter = painterResource(id = R.drawable.grupo38),
-                    contentDescription = "Imagen de ejemplo",
+                    contentDescription = "Sushi",
                     modifier = Modifier.fillMaxWidth()
-                        .weight(1f),
+                        .weight(1f)
+                        .clickable { navController.navigate(Screen.DetalleMenu.createRoute("grupo38")) },
                     contentScale = ContentScale.FillWidth
                 )
             }
@@ -181,16 +220,18 @@ fun Menu(
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.grupo39),
-                    contentDescription = "Imagen de ejemplo",
+                    contentDescription = "Wok",
                     modifier = Modifier.fillMaxWidth()
-                        .weight(1f),
+                        .weight(1f)
+                        .clickable { navController.navigate(Screen.DetalleMenu.createRoute("grupo39")) },
                     contentScale = ContentScale.FillWidth
                 )
                 Image(
                     painter = painterResource(id = R.drawable.grupo40),
-                    contentDescription = "Imagen de ejemplo",
+                    contentDescription = "Pollo Frito",
                     modifier = Modifier.fillMaxWidth()
-                        .weight(1f),
+                        .weight(1f)
+                        .clickable { navController.navigate(Screen.DetalleMenu.createRoute("grupo40")) },
                     contentScale = ContentScale.FillWidth
                 )
             }

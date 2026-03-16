@@ -1,8 +1,12 @@
 package com.example.myapp.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 
 class RegisterScreenViewModel : ViewModel() {
 
@@ -21,6 +25,15 @@ class RegisterScreenViewModel : ViewModel() {
     private val _textCorreoR = MutableStateFlow("")
     val textCorreoR: StateFlow<String> = _textCorreoR
 
+    val buttonEnabled: StateFlow<Boolean> = combine(
+        textNombre, textCorreo, textCorreoR, textContra, textContraR
+    ) { nombre, correo, correoR, contra, contraR ->
+        nombre.length >= 3 &&
+                correo.length >= 3 &&
+                correoR.length >= 3 &&
+                contra.length >= 3 &&
+                contraR.length >= 3
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
 
     fun setNombre(textNombre: String) {
         _textNombre.value = textNombre

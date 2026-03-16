@@ -8,7 +8,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.myapp.presentation.ui.screens.AddAddress
+import com.example.myapp.presentation.ui.screens.Carrito
 import com.example.myapp.presentation.ui.screens.Cupones
+import com.example.myapp.presentation.ui.screens.DetalleMenu
 import com.example.myapp.presentation.ui.screens.Login
 import com.example.myapp.presentation.ui.screens.Main
 import com.example.myapp.presentation.ui.screens.MasMenu
@@ -50,8 +52,20 @@ fun NavGraph(startDestination: String = Screen.Login.route) {
             arguments = listOf(navArgument("id") { type = NavType.StringType })
         ) { backStackEntry ->
             backStackEntry.arguments?.getString("id")?.let { id ->
-                UpdateAddress(navController = navController)
+                UpdateAddress(id = id, navController = navController) // ← así
             }
+        }
+        composable(
+            route = Screen.DetalleMenu.route,
+            arguments = listOf(navArgument("detalleId") { type = NavType.StringType })
+        ) { backStackEntry ->
+            backStackEntry.arguments?.getString("detalleId")?.let { detalleId ->
+                DetalleMenu(detalleId = detalleId, navController = navController)
+            }
+        }
+
+        composable(Screen.Carrito.route) {
+            Carrito(navController = navController)
         }
     }
 }

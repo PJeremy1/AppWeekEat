@@ -63,6 +63,7 @@ fun LoginPreview() {
 fun Login(
     navController: NavController, loginScreenViewModel: LoginScreenViewModel = koinViewModel()
 ) {
+    val buttonEnabled by loginScreenViewModel.buttonEnabled.collectAsState()
     val textNombre by loginScreenViewModel.textNombre.collectAsState()
     val textContra by loginScreenViewModel.textContra.collectAsState()
     Scaffold(
@@ -202,12 +203,13 @@ fun Login(
                     Row() {
                         Button(
                             onClick = { navController.navigate(Screen.Main.route) },
+                            enabled = buttonEnabled,
                             shape = RoundedCornerShape(10),
                             colors = ButtonColors(
                                 containerColor = Color.DarkGray,
                                 contentColor = Color.White,
-                                disabledContentColor = Color.Gray,
-                                disabledContainerColor = Color.Black
+                                disabledContentColor = Color(0xFFCCCCCC),
+                                disabledContainerColor = Color(0xFF999999)
                             ),
                             modifier = Modifier.width(125.dp)
                         ) {

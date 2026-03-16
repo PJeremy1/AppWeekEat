@@ -67,6 +67,7 @@ fun RegisterPreview() {
 fun Register(
     navController: NavController, registerScreenViewModel: RegisterScreenViewModel = koinViewModel()
 ) {
+    val buttonEnabled by registerScreenViewModel.buttonEnabled.collectAsState()
     val textNombre by registerScreenViewModel.textNombre.collectAsState()
     val textCorreo by registerScreenViewModel.textCorreo.collectAsState()
     val textCorreoR by registerScreenViewModel.textCorreoR.collectAsState()
@@ -286,12 +287,13 @@ fun Register(
                     Row() {
                         Button(
                             onClick = { navController.navigate(Screen.Main.route)},
+                            enabled = buttonEnabled,
                             shape = RoundedCornerShape(10),
                             colors = ButtonColors(
                                 containerColor = Color.DarkGray,
                                 contentColor = Color.White,
-                                disabledContentColor = Color.Gray,
-                                disabledContainerColor = Color.Black
+                                disabledContentColor = Color(0xFFCCCCCC),
+                                disabledContainerColor = Color(0xFF999999)
                             ),
                             modifier = Modifier.width(125.dp)
                         ) {
